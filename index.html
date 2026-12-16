@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2f6fed">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6fed'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='sans-serif'>历</text></svg>">
+<title>海哥日历 · 公历农历节假日寒暑假</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="nav-bar">
+    <button class="nav-btn" id="prevMonth" aria-label="上月">‹</button>
+    <div class="nav-title" id="monthTitle">2026年12月</div>
+    <button class="nav-btn" id="nextMonth" aria-label="下月">›</button>
+    <button class="today-btn" id="todayBtn">今天</button>
+  </header>
+
+  <section class="today-card" id="todayCard">
+    <div class="today-week" id="todayWeek">星期三</div>
+    <div class="today-main">
+      <div class="today-solar">
+        <span class="solar-day" id="solarDay">16</span>
+        <span class="solar-ym" id="solarYM">2026年12月</span>
+      </div>
+      <div class="today-lunar">
+        <span id="lunarText">冬月初八</span>
+        <span id="festivalText" class="festival-tag"></span>
+      </div>
+    </div>
+    <div class="today-preview" id="todayPreview">暂无安排</div>
+  </section>
+
+  <section class="calendar-wrap">
+    <div class="week-head">
+      <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div class="weekend">六</div><div class="weekend">日</div>
+    </div>
+    <div class="grid" id="calendarGrid"></div>
+  </section>
+
+  <section class="legend" id="legend">
+    <span><i class="dot work"></i>工作日</span>
+    <span><i class="dot weekend"></i>周末</span>
+    <span><i class="dot holiday"></i>法定假日</span>
+    <span><i class="dot makeup"></i>调休补班</span>
+    <span><i class="dot winter"></i>寒假</span>
+    <span><i class="dot summer"></i>暑假</span>
+    <span><i class="dot event"></i>个人事项</span>
+  </section>
+
+  <nav class="tab-bar">
+    <button class="tab active" data-tab="calendar"><span class="tab-ico">▦</span>日历</button>
+    <button class="tab" data-tab="events"><span class="tab-ico">☰</span>日程</button>
+    <button class="tab" data-tab="add"><span class="tab-ico">＋</span>添加</button>
+  </nav>
+
+  <section class="panel" id="panel-events">
+    <h3 class="panel-title">近期事项</h3>
+    <div id="eventList" class="event-list"></div>
+  </section>
+
+  <section class="panel" id="panel-add">
+    <h3 class="panel-title">添加事项</h3>
+    <div class="voice-box">
+      <button class="mic-btn" id="micBtn" aria-label="语音输入">
+        <span class="mic-ico">🎙</span>
+      </button>
+      <p class="mic-hint" id="micHint">点麦克风，说清“时间＋事情”，例如：明天下午3点交材料</p>
+      <p class="mic-status" id="micStatus"></p>
+    </div>
+    <form id="eventForm" class="event-form">
+      <label>事项标题
+        <input type="text" id="fTitle" placeholder="例如：学院例会" required>
+      </label>
+      <label>日期
+        <input type="date" id="fDate" required>
+      </label>
+      <label>时间
+        <input type="time" id="fTime">
+      </label>
+      <label>提前提醒
+        <select id="fAlert">
+          <option value="0">不提醒</option>
+          <option value="10">提前10分钟</option>
+          <option value="60">提前1小时</option>
+          <option value="1440">提前1天</option>
+        </select>
+      </label>
+      <label>备注
+        <textarea id="fNote" rows="2" placeholder="可选"></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">保存到日历</button>
+        <button type="button" class="ghost-btn" id="clearFormBtn">清空</button>
+      </div>
+      <p class="save-note">保存后事项显示在本日历；系统通知需在手机“设置”中允许本页面通知。</p>
+    </form>
+  </section>
+
+  <div class="modal-mask" id="modalMask">
+    <div class="modal" id="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">日期</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="lunar_data.js"></script>
+<script src="lunar.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
